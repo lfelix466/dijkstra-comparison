@@ -1,2 +1,9 @@
 .vscode
 build
+**/dijkstra_exec.exe
+**/graphgen_exec.exe
+**/plshortest_exec.exe
+**/dialdijkstra_exec.exe
+**/bidijkstra_exec.exe
+**/bidialdijkstra_exec.exe
+**/lerOuts_exec.exe

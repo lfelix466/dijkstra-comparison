@@ -133,7 +133,7 @@ int main() {
     vector<Edge> edges;
 
     // Leitura com fallback
-    read_edges_lp(10, n, m_dir, s, d, edges);
+    read_edges_lp(1, n, m_dir, s, d, edges);
 
     const int iterations = 10;
     cout << "Linear Programming Shortest Path benchmark:\n";

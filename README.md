@@ -1,146 +1,87 @@
-🗺️ MC558 – Projeto de Implementação 1
+🗺️ MC558 – Projeto de Implementação
+Shortest-Path Algorithms em Grafos Ponderados
 
-Este repositório contém a implementação de cinco algoritmos para cálculo de caminho mínimo em grafos ponderados, conforme especificado no projeto da disciplina MC558: Projeto e Análise de Algoritmos II (UNICAMP).
+Autor: Lucas Félix
+Disciplina: MC558 – Projeto e Análise de Algoritmos II – UNICAMP
 
-O objetivo do trabalho é avaliar a precisão e desempenho de diferentes abordagens para encontrar o menor caminho entre dois vértices em um grafo realista de grande escala, pensando em aplicações logísticas.
+Este repositório contém a implementação de cinco algoritmos de caminho mínimo em grafos ponderados, conforme especificado no projeto da disciplina.
+O objetivo é comparar corretude, desempenho e aplicabilidade dos métodos em grafos de grande escala, considerando cenários reais de logística e transporte.
 
 📦 Algoritmos Implementados
+🔹 1. Dijkstra Clássico (Min-Heap)
 
-Dijkstra Clássico (Min-Heap)
+Implementação tradicional com fila de prioridade (heap binário).
 
-Implementação tradicional usando fila de prioridade.
+🔹 2. Dijkstra com Otimização de Dial
 
-Pesos armazenados como double.
+Versão especializada para pesos inteiros pequenos, utilizando estrutura Dial.
 
-Focado em alta precisão.
+🔹 3. Dijkstra Bidirecional com Dial
 
-Dijkstra com Otimização de Dial
+Busca simultânea a partir do vértice inicial e final para acelerar o processo.
 
-Estrutura de buckets (Dial’s algorithm).
+🔹 4. Formulação como Programação Linear (PL)
 
-Pesos convertidos para inteiro.
-
-Focado em alta velocidade.
-
-Dijkstra Bidirecional
-
-Execução simultânea a partir da origem e destino.
-
-Usa double.
-
-Melhora desempenho mantendo precisão.
-
-Dijkstra Bidirecional com Dial
-
-Combina busca bidirecional e buckets.
-
-Pesos aproximados como inteiros.
-
-Focado em máxima velocidade.
-
-Caminho Mínimo via Programação Linear
-
-Formulação como PL.
-
-Resolução via solver externo.
+Modelagem do problema de menor caminho como um PL, resolvido via Gurobi.
 
 ▶️ Como Compilar
-Versão sem Programação Linear
-g++ -std=c++17 src/main.cpp -O3 -o run
+🔧 Versão Padrão (Sem Programação Linear)
 
-Versão com Programação Linear
+Compile qualquer arquivo (exceto plShortestPath.cpp) usando:
 
-A forma específica de linkagem será definida posteriormente pela disciplina.
+g++ -std=c++17 src/arquivo.cpp -O3 -o run
 
-⏱️ Benchmark
+🔧 Versão com Programação Linear (Usando Gurobi)
 
-O desempenho dos algoritmos foi avaliado utilizando:
+É necessário possuir uma licença válida do Gurobi.
+
+g++ -std=c++17 -o plShortestPath plShortestPath.cpp \
+-I"${GUROBI_HOME}/include" \
+-L"${GUROBI_HOME}/lib" \
+-lgurobi_c++ -lgurobi120
+
+▶️ Ambiente Utilizado no Desenvolvimento (Windows)
+
+O projeto foi desenvolvido em Windows + Visual Studio Community 2022 utilizando CMake.
+
+Passo a passo adotado:
+
+Abrir o Visual Studio Code no diretório do CMakeLists.txt.
+
+Instalar extensões:
+
+CMake
+
+CMake Tools
+
+Selecionar o compilador:
+Visual Studio Community 2022 Release – amd64 (pode ser outro, 
+mas esse foi testado e suporta o google benchmark)
+
+Usar o botão Build do VS Code e depois executar usando a seta inferior (Launch).
+
+Modo Release é obrigatório para rodar o Gurobi (exige otimização do compilador).
+
+Debug ou Release funcionam para os demais algoritmos.
+
+A versão Debug é recomendada para comparação entre métodos devido ao overhead reduzido de otimizações.
+
+🧪 Benchmark
+
+Foram usadas duas abordagens para medir desempenho:
 
 ✅ std::chrono
-✅ Google Benchmark (https://github.com/google/benchmark
-)
 
-🔍 Objetivos do Benchmark
+Medição interna simples para comparação rápida.
 
-Comparar tempo de execução dos cinco métodos.
+✅ Google Benchmark
 
-Avaliar impacto de:
+Repositório oficial:
+https://github.com/google/benchmark
 
-Representação dos pesos (double vs int).
+Como rodar o Google Benchmark:
 
-Estruturas de dados (Min-Heap vs Buckets).
+Na pasta Google_benchmark/, execute:
 
-Busca simples vs bidirecional.
-
-Ferramenta std::chrono
-
-Relógio utilizado para medições simples envolvendo apenas o trecho do algoritmo, após o carregamento do grafo.
-
-Exemplo:
-
-auto start = std::chrono::high_resolution_clock::now();
-dijkstra(...);
-auto end = std::chrono::high_resolution_clock::now();
-auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-
-Ferramenta Google Benchmark
-
-Usada para medições mais precisas e repetidas automaticamente.
-
-Exemplo simplificado:
-
-static void BM_Dijkstra(benchmark::State& state) {
-    for (auto _ : state) {
-        dijkstra(...);
-    }
-}
-BENCHMARK(BM_Dijkstra);
-BENCHMARK_MAIN();
-
-📊 Resultados Espremidos
-Algoritmo	Precisão	Velocidade	Pesos
-Dijkstra Clássico	Alta	Média	double
-Dial	Média	Alta	int
-Bidirecional	Alta	Alta	double
-Bidirecional + Dial	Média	Máxima	int
-Linear Programming	Alta	Baixa	double
-📥 Entrada
-
-A primeira linha contém:
-
-N M S D
-
-
-Em seguida, M linhas:
-
-U V W
-
-
-Exemplo:
-
-72396 500193 14735 57282
-1 0 211.937
-2 0 398.454
-...
-
-📤 Saída
-
-Único número: distância mínima de S até D.
-Exemplos:
-
-520.552   # alta precisão
-521       # valor aproximado
-
-✅ Conclusões (resumo)
-
-Algoritmos com double → Mais precisos, porém mais lentos.
-
-Algoritmos com Dial / int → Perdem um pouco de precisão, mas são muito mais rápidos.
-
-Busca bidirecional traz benefícios interessantes, especialmente quando combinada com Dial.
-
-Google Benchmark fornece medições mais estáveis e repetidas em comparação ao std::chrono.
-
-👨‍💻 Autor
-
-Lucas Félix
+cmake --build build --config Release
+.\build\Release\run_benchmarks.exe --benchmark_report_aggregates_only=false --benchmark_min_time=1 --benchmark_repetitions=5
