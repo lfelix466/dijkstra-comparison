@@ -135,11 +135,11 @@ int main() {
     variance /= tempos_ns.size();
     double std_dev = sqrt(variance);
 
-    cout << "Média: " << avg_time << " ns\n";
+    cout << "Media: " << avg_time << " ns\n";
     cout << "Mediana: " << median_time << " ns\n";
-    cout << "Desvio padrão: " << std_dev << " ns\n";
-    cout << "Mínimo: " << min_time << " ns\n";
-    cout << "Máximo: " << max_time << " ns\n";
+    cout << "Desvio padrao: " << std_dev << " ns\n";
+    cout << "Minimo: " << min_time << " ns\n";
+    cout << "Maximo: " << max_time << " ns\n";
 
     return 0;
 }

@@ -59,7 +59,8 @@ Usar o botão Build no VS Code.
 
 Executar usando a seta inferior (Launch).
 
-O modo Release é obrigatório para rodar o Gurobi (exige otimização do compilador).
+O modo Release é obrigatório para rodar o Gurobi (exige otimização do compilador). (Comente a parte de gurobi para mudar
+para DEBUG).
 Debug ou Release funcionam para os demais algoritmos.
 A versão Debug é recomendada para comparação entre métodos, devido ao overhead reduzido das otimizações.
 

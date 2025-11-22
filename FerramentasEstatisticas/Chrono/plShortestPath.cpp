@@ -108,10 +108,10 @@ double shortest_path_lp(int n, size_t m_dir, int source, int dest, const vector<
         if (model.get(GRB_IntAttr_Status) == GRB_OPTIMAL)
             return model.get(GRB_DoubleAttr_ObjVal);
         else if (model.get(GRB_IntAttr_Status) == GRB_INF_OR_UNBD) {
-            cerr << "Modelo inviável ou não limitado." << endl;
+            cerr << "Modelo inviavel ou nao limitado." << endl;
             return -1.0;
         } else {
-            cerr << "Modelo não encontrou solução ótima. Status: " 
+            cerr << "Modelo nao encontrou solucao otima. Status: " 
                  << model.get(GRB_IntAttr_Status) << endl;
             return -1.0;
         }
@@ -120,7 +120,7 @@ double shortest_path_lp(int n, size_t m_dir, int source, int dest, const vector<
         cerr << "Erro Gurobi: " << e.getMessage() << endl;
         return -1.0;
     } catch (...) {
-        cerr << "Erro desconhecido durante otimização." << endl;
+        cerr << "Erro desconhecido durante otimizacao." << endl;
         return -1.0;
     }
 }
@@ -176,17 +176,17 @@ int main() {
     double min_dist = *min_element(distances.begin(), distances.end());
     double max_dist = *max_element(distances.begin(), distances.end());
 
-    cout << "\n=== ESTATÍSTICAS DE TEMPO ===\n";
-    cout << "Média: " << avg_time << " ns (" << avg_time / 1e6 << " ms)\n";
+    cout << "\n=== ESTATISTICAS DE TEMPO ===\n";
+    cout << "Media: " << avg_time << " ns (" << avg_time / 1e6 << " ms)\n";
     cout << "Mediana: " << median_time << " ns (" << median_time / 1e6 << " ms)\n";
-    cout << "Desvio padrão: " << std_dev << " ns (" << std_dev / 1e6 << " ms)\n";
-    cout << "Mínimo: " << min_time << " ns (" << min_time / 1e6 << " ms)\n";
-    cout << "Máximo: " << max_time << " ns (" << max_time / 1e6 << " ms)\n";
+    cout << "Desvio padrao: " << std_dev << " ns (" << std_dev / 1e6 << " ms)\n";
+    cout << "Minimo: " << min_time << " ns (" << min_time / 1e6 << " ms)\n";
+    cout << "Maximo: " << max_time << " ns (" << max_time / 1e6 << " ms)\n";
 
-    cout << "\n=== ESTATÍSTICAS DE DISTÂNCIA ===\n";
-    cout << "Distância média: " << fixed << setprecision(3) << avg_dist << "\n";
-    cout << "Distância mínima: " << fixed << setprecision(3) << min_dist << "\n";
-    cout << "Distância máxima: " << fixed << setprecision(3) << max_dist << "\n";
+    cout << "\n=== ESTATISTICAS DE DISTANCIA ===\n";
+    cout << "Distancia media: " << fixed << setprecision(3) << avg_dist << "\n";
+    cout << "Distancia minima: " << fixed << setprecision(3) << min_dist << "\n";
+    cout << "Distancia maxima: " << fixed << setprecision(3) << max_dist << "\n";
 
     return 0;
 }
