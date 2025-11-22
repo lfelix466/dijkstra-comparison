@@ -1,2 +1,5 @@
-cmake --build build --config Release
-.\build\Release\run_benchmarks.exe --benchmark_report_aggregates_only=false --benchmark_min_time=1 --benchmark_repetitions=5
+mkdir build
+cd build
+cmake ..
+cmake --build .
+./run_benchmarks --benchmark_report_aggregates_only=false --benchmark_min_time=1 --benchmark_repetitions=5

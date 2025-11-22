@@ -19,7 +19,7 @@ static void BM_Dijkstra(benchmark::State& state) {
     vector<vector<pair<double,int>>> graph;
 
     string filename = get_input_file(10);
-    create_graph(10, n, m, s, d, graph);
+    create_graph(1, n, m, s, d, graph);
 
     for (auto _ : state) {
         benchmark::DoNotOptimize(dijkstra(n, s, d, graph));
@@ -38,7 +38,7 @@ static void BM_BiDijkstra(benchmark::State& state) {
     int n, m, s, d, max_weight;
     vector<vector<pair<int,int>>> graph;
 
-    create_graph_converted(10, n, m, s, d, graph, max_weight);
+    create_graph_converted(1, n, m, s, d, graph, max_weight);
 
     for (auto _ : state) {
         benchmark::DoNotOptimize(bidirectional_dijkstra_dial(n, s, d, graph, max_weight));
@@ -57,7 +57,7 @@ static void BM_DialDijkstra(benchmark::State& state) {
     int n, m, s, d, max_weight;
     vector<vector<pair<int,int>>> graph;
 
-    create_graph_converted(10, n, m, s, d, graph, max_weight);
+    create_graph_converted(1, n, m, s, d, graph, max_weight);
 
     for (auto _ : state) {
         benchmark::DoNotOptimize(dijkstra_dial(n, s, d, graph, max_weight));
@@ -96,7 +96,7 @@ static void BM_BidirectionalDialDijkstra(benchmark::State& state) {
     int n, m, s, d, max_weight;
     vector<vector<pair<int,int>>> graph;
 
-    create_graph_converted(10, n, m, s, d, graph, max_weight);
+    create_graph_converted(1, n, m, s, d, graph, max_weight);
 
     for (auto _ : state) {
         benchmark::DoNotOptimize(bidirectional_dijkstra_dial(n, s, d, graph, max_weight));

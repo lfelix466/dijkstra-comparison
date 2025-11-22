@@ -11,13 +11,13 @@ using namespace std;
 
 string get_input_file(int x) {
     fs::create_directories("input");
-    return "input/graph_" + std::to_string(x) + ".txt";
+    return "../input/graph_" + std::to_string(x) + ".txt";
 }
 
 string get_input_file_alt(int x) {
     fs::create_directories("input");
     string num = (x < 10 ? "0" : "") + std::to_string(x);
-    return "input/arq" + num + ".in";
+    return "../input/arq" + num + ".in";
 }
 
 void create_graph_converted(int x, int &n, int &m, int &s, int &d,
